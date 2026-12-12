@@ -25,3 +25,8 @@ if st.button("Calculate my BMI"):
     m1.metric("BMI", f"{bmi:.1f}")
     m2.metric("Category", category)
     st.info(f"💡 Tip: {tip}")
+if "count" not in st.session_state:
+    st.session_state.count = 0
+if st.button("Add 1"):
+    st.session_state.count += 1
+st.write("Count:", st.session_state.count)
