@@ -18,7 +18,7 @@ import pygame
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("My Game")          # TODO: your game's name
+pygame.display.set_caption("Maja Game")          # TODO: your game's name
 clock = pygame.time.Clock()
 font = pygame.font.SysFont(None, 36)
 big_font = pygame.font.SysFont(None, 80)
@@ -34,11 +34,12 @@ PLAYER_SPEED = 7
 
 def reset_game():
     """Set every game variable back to its starting value (start and restart)."""
-    global player, score,block,bullets
+    global player, score,block,bullets,ball
     player = pygame.Rect(WIDTH // 2 - 25, HEIGHT - 80, 50, 50)
     block=pygame.Rect(random.randint(0,WIDTH - 40),0,40,40)
     score = 0
     bullets=[]
+    ball=pygame.Rect(random.randint(0,WIDTH - 25),0,25,25)
     
         
 
@@ -99,13 +100,21 @@ while running:
             block.x=random.randint(0,WIDTH - block.width)
             block.y=0
             score+=1
+            ball.y+=4
+        if player.colliderect(ball):
+            score+=5
+            ball.x=random.randint(0,WIDTH - 25)
+            ball.y=0
+        if ball.y>HEIGHT:
+            ball.x=random.randint(0,WIDTH - 25)
+            ball.y=0
 
     # ===== 3. DRAW =====
     screen.fill(BG)
 
     if state == "start":
-        draw_text("MY GAME", big_font, GOLD, 230)              # TODO: your game's name
-        draw_text("Arrow keys to move", font, WHITE, 320)      # TODO: your instructions
+        draw_text("Maja Game", big_font, GOLD, 230)              # TODO: your game's name
+        draw_text("Arrow keys to move,F to shoot", font, WHITE, 320)      # TODO: your instructions
         draw_text("Press SPACE to start", font, WHITE, 370)
         
 
@@ -114,6 +123,7 @@ while running:
             pygame.draw.rect(screen,(255,255,0),bullet)
         pygame.draw.rect(screen, PLAYER_COLOR, player, border_radius=8)
         pygame.draw.rect(screen,GOLD,block)
+        pygame.draw.ellipse(screen,(0,255,255),ball)
         screen.blit(font.render(f"Score: {score}", True, WHITE), (10, 10))
         
 
