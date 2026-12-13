@@ -34,11 +34,12 @@ PLAYER_SPEED = 7
 
 def reset_game():
     """Set every game variable back to its starting value (start and restart)."""
-    global player, score
+    global player, score,block
     player = pygame.Rect(WIDTH // 2 - 25, HEIGHT - 80, 50, 50)
+    block=pygame.Rect(random.randint(0,WIDTH - 40),0,40,40)
     score = 0
-    # TODO: reset your own variables here too (list of enemies, lives, timer...)
-    # Remember to add their names to the "global" line above.
+    
+        
 
 
 def draw_text(text, the_font, color, center_y):
@@ -78,10 +79,13 @@ while running:
             player.y += PLAYER_SPEED
         player.clamp_ip(screen.get_rect())      # stay inside the window
 
-        # TODO: move your objects (falling items, enemies, bullets...)
-        # TODO: check collisions with player.colliderect(other_rect)
-        # TODO: change the score:  score += 1
-        # TODO: your game-over rule, e.g.  if lives == 0: state = "game_over"
+        block.y+=5
+        if player.colliderect(block):
+            state="game_over"
+        if block.y>HEIGHT:
+            block.x=random.randint(0,WIDTH - block.width)
+            block.y=0
+            score+=1
 
     # ===== 3. DRAW =====
     screen.fill(BG)
@@ -90,10 +94,11 @@ while running:
         draw_text("MY GAME", big_font, GOLD, 230)              # TODO: your game's name
         draw_text("Arrow keys to move", font, WHITE, 320)      # TODO: your instructions
         draw_text("Press SPACE to start", font, WHITE, 370)
+        
 
     elif state == "playing":
         pygame.draw.rect(screen, PLAYER_COLOR, player, border_radius=8)
-        # TODO: draw your objects here
+        pygame.draw.rect(screen,GOLD,block)
         screen.blit(font.render(f"Score: {score}", True, WHITE), (10, 10))
 
     else:  # game_over
