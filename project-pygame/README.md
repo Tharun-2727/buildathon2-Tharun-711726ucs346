@@ -1,8 +1,8 @@
-# 🎮 Game Name
+# 🎮 Game Name Maja Game
 
-> **One sentence:** what's the goal of the game?
+> **One sentence:** what's the goal of the game? keep entertained
 
-**Tool:** Pygame · **Made by:** Your Name (Register No.) · **Event:** Buildathon 2
+**Tool:** Pygame · **Made by:** Tharun.R (Reg No.711726ucs346) · **Event:** Buildathon 2
 
 ## 🕹️ How to play
 | Key | Action |
@@ -11,9 +11,9 @@
 | SPACE | Start / restart |
 
 ## ✨ Features
-- Feature 1
-- Feature 2
-- Feature 3
+- Feature 1 blocks
+- Feature 2 gun bullets
+- Feature 3 bonus balls
 
 ## ▶️ How to run
 ```powershell
@@ -28,7 +28,7 @@ python game.py
 ![screenshot](screenshot.png)
 
 ## 🧠 What I learned
-- ...
+- ... built aa game using python
 
 ## 🔮 What I'd add next
-- ...
+- ... many intresting features to the game 
