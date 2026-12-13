@@ -34,10 +34,11 @@ PLAYER_SPEED = 7
 
 def reset_game():
     """Set every game variable back to its starting value (start and restart)."""
-    global player, score,block
+    global player, score,block,bullets
     player = pygame.Rect(WIDTH // 2 - 25, HEIGHT - 80, 50, 50)
     block=pygame.Rect(random.randint(0,WIDTH - 40),0,40,40)
     score = 0
+    bullets=[]
     
         
 
@@ -62,12 +63,24 @@ while running:
             if state in ("start", "game_over"):
                 reset_game()
                 state = "playing"
+        elif event.type==pygame.KEYDOWN and event.key==pygame.K_f and state=="playing":
+                bullet=pygame.Rect(player.centerx - 2,player.top - 10,4,10)
+                bullets.append(bullet)
         # TEMPORARY: press Q to test the game-over screen. Remove it when you add your own rule.
         if event.type == pygame.KEYDOWN and event.key == pygame.K_q and state == "playing":
             state = "game_over"
 
     # ===== 2. UPDATE =====
     if state == "playing":
+        for bullet in bullets[:]:
+            bullet.y-=8
+            if bullet.bottom<0:
+                bullets.remove(bullet)
+            elif bullet.colliderect(block):
+                bullets.remove(bullet)
+                score+=1
+                block.y=0
+                block.x=random.randint(0,WIDTH - block.width)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
             player.x -= PLAYER_SPEED
@@ -97,9 +110,12 @@ while running:
         
 
     elif state == "playing":
+        for bullet in bullets:
+            pygame.draw.rect(screen,(255,255,0),bullet)
         pygame.draw.rect(screen, PLAYER_COLOR, player, border_radius=8)
         pygame.draw.rect(screen,GOLD,block)
         screen.blit(font.render(f"Score: {score}", True, WHITE), (10, 10))
+        
 
     else:  # game_over
         draw_text("GAME OVER", big_font, (255, 90, 90), 230)
